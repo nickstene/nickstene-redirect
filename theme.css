@@ -1,0 +1,132 @@
+/* Dark mode for djnickstene.com — loaded after each page's own styles.
+   Same look at night: near-black paper, warm off-white ink, the gold accent a touch brighter. */
+
+/* Dark mode switch: sun · moon pill, top-right of every page */
+.theme-switch {
+  position: relative; display: inline-flex; align-items: center; justify-content: space-between;
+  width: 58px; height: 30px; padding: 0 7px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--ink, #141414); background: var(--paper, #fdfcfa); color: var(--ink, #141414);
+  vertical-align: middle; flex: none;
+}
+.theme-switch .ts-icon { display: grid; place-items: center; opacity: .55; }
+.theme-switch .ts-knob {
+  position: absolute; top: 3px; left: 3px; width: 21px; height: 21px; border-radius: 50%;
+  background: var(--ink, #141414); transition: transform .2s ease;
+}
+html[data-theme="dark"] .theme-switch .ts-knob { transform: translateX(28px); }
+.theme-switch:focus-visible { outline: 3px solid var(--accent, #b08d57); outline-offset: 2px; }
+.theme-switch.in-nav { margin-left: 18px; }
+.theme-switch.corner { position: absolute; top: 18px; right: 20px; z-index: 50; }
+@media (max-width: 400px) { .theme-switch.in-nav { margin-left: 12px; } }
+@media (prefers-reduced-motion: reduce) { .theme-switch .ts-knob { transition: none; } }
+@media print { .theme-switch { display: none; } }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f2efe9; --muted: #a9a49b; --paper: #121212; --soft: #262422; --line: #f2efe9; --accent: #d6b37a;
+}
+html[data-theme="dark"] body { background: var(--paper); color: var(--ink); }
+
+/* White surfaces become charcoal */
+html[data-theme="dark"] .btn, html[data-theme="dark"] details.panel, html[data-theme="dark"] .copy,
+html[data-theme="dark"] .chip, html[data-theme="dark"] .card, html[data-theme="dark"] .dest,
+html[data-theme="dark"] .dest .box, html[data-theme="dark"] .steps button, html[data-theme="dark"] .moment,
+html[data-theme="dark"] .moment .skip, html[data-theme="dark"] .moment .skip .box,
+html[data-theme="dark"] .sugs a.ls, html[data-theme="dark"] .use, html[data-theme="dark"] .tri button,
+html[data-theme="dark"] .review,
+html[data-theme="dark"] input[type=text], html[data-theme="dark"] input[type=email], html[data-theme="dark"] input[type=tel],
+html[data-theme="dark"] input[type=date], html[data-theme="dark"] input[type=time], html[data-theme="dark"] input[type=number],
+html[data-theme="dark"] input[type=url], html[data-theme="dark"] input:not([type]), html[data-theme="dark"] textarea,
+html[data-theme="dark"] .req input, html[data-theme="dark"] .req textarea {
+  background-color: #1d1c1a; color: var(--ink);
+}
+html[data-theme="dark"] .btn:hover, html[data-theme="dark"] .sugs a.ls:hover { background-color: var(--soft); }
+html[data-theme="dark"] select {
+  background: #1d1c1a url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%2716%27 fill=%27none%27 stroke=%27%23f2efe9%27 stroke-width=%272%27%3E%3Cpath d=%27m4 6 4 4 4-4%27/%3E%3C/svg%3E") no-repeat right 14px center;
+  color: var(--ink);
+}
+
+/* Soft borders */
+html[data-theme="dark"] .card, html[data-theme="dark"] .dest, html[data-theme="dark"] .steps button,
+html[data-theme="dark"] .chip, html[data-theme="dark"] .moment, html[data-theme="dark"] .moment .skip,
+html[data-theme="dark"] .sugs a.ls, html[data-theme="dark"] .tri, html[data-theme="dark"] .review,
+html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="dark"] textarea { border-color: #44413c; }
+html[data-theme="dark"] .dest .box, html[data-theme="dark"] .moment .skip .box { border-color: #8a8478; }
+html[data-theme="dark"] .steps { border-bottom-color: #2c2a27; }
+html[data-theme="dark"] .sugs, html[data-theme="dark"] .sugs li { border-color: #34312d; }
+html[data-theme="dark"] .style { border-bottom-color: #2c2a27; }
+html[data-theme="dark"] .tri button + button { border-left-color: #34312d; }
+html[data-theme="dark"] .moment.off { background: #171615; }
+
+/* "Selected / primary" pieces flip to light-on-dark */
+html[data-theme="dark"] .btn.primary, html[data-theme="dark"] .go, html[data-theme="dark"] .steps button.on,
+html[data-theme="dark"] .use.picked, html[data-theme="dark"] .tri button.on[data-v=love],
+html[data-theme="dark"] .card:has(input:checked), html[data-theme="dark"] .chip:has(input:checked),
+html[data-theme="dark"] .chip[aria-pressed="true"], html[data-theme="dark"] .copy:hover {
+  background: var(--ink); border-color: var(--ink); color: #121212;
+}
+html[data-theme="dark"] .btn.primary:hover { background: #ffffff; }
+html[data-theme="dark"] .btn.primary small, html[data-theme="dark"] .chip[aria-pressed="true"] small,
+html[data-theme="dark"] .card:has(input:checked) small { color: #3a3835; }
+html[data-theme="dark"] .dest:has(input:checked) .box, html[data-theme="dark"] .moment .skip:has(input:checked) .box {
+  background: var(--ink); border-color: var(--ink);
+}
+html[data-theme="dark"] .dest:has(input:checked) .box::after,
+html[data-theme="dark"] .moment .skip:has(input:checked) .box::after { border-color: #121212; }
+html[data-theme="dark"] .tri button.on[data-v=skip] { background: #3a2222; color: #f0b9b9; }
+
+/* Messages and small accents */
+html[data-theme="dark"] .msg.ok { background: #1c2a1d; }
+html[data-theme="dark"] .msg.warn { background: #2d2617; }
+html[data-theme="dark"] .msg.err, html[data-theme="dark"] .msg.err2 { background: #2f1b1b; }
+html[data-theme="dark"] .err { color: #f08f8f; }
+html[data-theme="dark"] input.bad { border-color: #f08f8f; }
+html[data-theme="dark"] .linkhint #linkOk { color: #7fd8a1; }
+html[data-theme="dark"] .copyline { background: var(--soft); }
+
+/* Top-nav icons: note · calendar · $ beside Listen / Book / Tip */
+header.top nav { display: flex; align-items: center; }
+header.top nav a { display: inline-flex; align-items: center; gap: 7px; }
+header.top nav .nav-ic { width: 15px; height: 15px; flex: none; opacity: .85; transition: transform .15s ease; }
+header.top nav a:hover .nav-ic { transform: translateY(-1px); opacity: 1; }
+@media (max-width: 480px) { header.top nav a { gap: 5px; } header.top nav .nav-ic { width: 14px; height: 14px; } }
+
+/* Phones: keep the name, menu and switch on one line */
+header.top .brand { white-space: nowrap; }
+@media (max-width: 440px) {
+  header.top { padding-left: 16px; padding-right: 16px; }
+  header.top .brand { font-size: 12px; letter-spacing: .2em; }
+  header.top nav a { font-size: 12px; letter-spacing: .12em; margin-left: 10px; gap: 4px; }
+  header.top nav .nav-ic { display: inline-block; width: 13px; height: 13px; }
+  .theme-switch.in-nav { margin-left: 10px; width: 50px; height: 26px; padding: 0 5px; }
+  .theme-switch.in-nav .ts-knob { width: 18px; height: 18px; top: 2.5px; left: 2.5px; }
+  html[data-theme="dark"] .theme-switch.in-nav .ts-knob { transform: translateX(24px); }
+}
+@media (max-width: 370px) { header.top nav .nav-ic { display: none; } }
+
+/* Top bar stays put while scrolling (home, book). Full-width paper behind it; a hairline once the page moves. */
+html { scroll-padding-top: 76px; }
+header.top {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
+  transition: box-shadow .2s ease;
+}
+header.top.stuck {
+  box-shadow: 0 0 0 100vmax var(--paper), 0 1px 0 100vmax rgba(20,20,20,.12);
+  clip-path: inset(0 -100vmax -1px);
+}
+html[data-theme="dark"] header.top.stuck { box-shadow: 0 0 0 100vmax var(--paper), 0 1px 0 100vmax rgba(242,239,233,.14); }
+
+/* "← Back" button, top-left on pages without the top bar */
+.back-link {
+  position: absolute; top: 18px; left: 20px; z-index: 50;
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px;
+  border: 1.5px solid var(--ink, #141414); border-radius: 999px; background: var(--paper, #fdfcfa); color: var(--ink, #141414);
+  font: 600 12px/1 "Montserrat", system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
+}
+.back-link:hover { background: var(--soft, #f1eee8); }
+.back-link:focus-visible { outline: 3px solid var(--accent, #b08d57); outline-offset: 2px; }
+@media print { .back-link { display: none; } }
+@media (max-width: 440px) { body:has(> .back-link) { padding-top: 34px; } }

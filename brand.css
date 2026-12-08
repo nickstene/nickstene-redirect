@@ -1,0 +1,106 @@
+/* nickstene.com identity: rune mark, Archivo + Inter, cream and ink.
+   Loaded after style.css and theme.css on every page, so all features stay the same and only the look changes. */
+:root {
+  --ink: #0B0B0C; --muted: #5A5650; --paper: #EFEAE0; --line: #0B0B0C;
+  --soft: #E4DED1; --accent: #0B0B0C; --card: #F7F3EA;
+  --band: #0B0B0C; --band-ink: #EFEAE0;
+}
+html[data-theme="dark"] {
+  --ink: #EFEAE0; --muted: #A39E94; --paper: #0B0B0C; --line: #EFEAE0;
+  --soft: #1E1E20; --accent: #EFEAE0; --card: #151517;
+  --band: #000; --band-ink: #EFEAE0;
+}
+body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16.5px; }
+h1, h2, .brand, .btn.primary, .wordy {
+  font-family: "Archivo", "Inter", sans-serif; font-stretch: 125%; font-weight: 800;
+}
+section h2 { font-size: 13px; letter-spacing: .32em; }
+.btn, details.panel, .copy { background: var(--card); }
+.btn:hover { background: var(--soft); }
+.btn.primary { background: var(--ink); color: var(--paper); letter-spacing: .02em; }
+.btn.primary small { color: color-mix(in srgb, var(--paper) 72%, transparent); font-family: "Inter", sans-serif; font-stretch: 100%; font-weight: 500; letter-spacing: .02em; }
+.btn.primary:hover { background: color-mix(in srgb, var(--ink) 86%, var(--paper)); }
+html[data-theme="dark"] .btn, html[data-theme="dark"] details.panel, html[data-theme="dark"] .copy { background-color: var(--card); }
+html[data-theme="dark"] .btn.primary { background: var(--ink); color: var(--paper); }
+html[data-theme="dark"] .btn.primary small { color: #3a3835; }
+.top nav a:hover, .brand:hover { color: var(--muted); }
+
+/* The rune mark: strokes follow the text colour, the record groove follows the background */
+svg.mk, svg.wm, svg.lockup { display: block; overflow: visible; }
+svg .mk-g { stroke: var(--paper); }
+svg .mk-gf { fill: var(--paper); }
+
+/* Top bar: mark + NICK STENE wordmark */
+header.top { background: var(--paper); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+.brand svg.mk { width: 34px; height: 34px; }
+.brand svg.wm { height: 15px; width: auto; }
+@media (max-width: 420px) { .brand svg.wm { display: none; } }
+
+/* Hero band: always ink, whichever theme */
+.hero-band { background: var(--band); color: var(--band-ink); text-align: center; padding: 52px 20px 46px; }
+.hero-band svg .mk-g { stroke: var(--band); }
+.hero-band svg.lockup { width: min(300px, 74vw); height: auto; margin: 0 auto; }
+.hero-band .tagline { margin: 30px 0 0; font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(24px, 6.4vw, 34px); line-height: 1.1; }
+.hero-band .tag { margin: 14px 0 0; font-size: 12.5px; letter-spacing: .26em; text-transform: uppercase; color: #A39E94; }
+.hero-band .based { display: block; text-wrap: balance; margin: 10px 0 0; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: #A39E94; }
+.hero-band .based svg { display: inline-block; vertical-align: -2px; margin-right: 7px; }
+.hero-band .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--band-ink); color: var(--band); text-decoration: none; font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 800; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.hero-band .cta:hover { background: #fff; }
+.hero-band .cta:focus-visible { outline: 3px solid var(--band-ink); outline-offset: 3px; }
+
+/* Crossfader divider in place of the plain rule */
+.xf { display: flex; justify-content: center; margin: 40px auto; color: var(--ink); }
+.xf svg { width: 150px; height: 36px; display: block; }
+
+/* About */
+.bio h3 { margin: 0 0 18px; text-align: center; font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(22px, 5.6vw, 28px); line-height: 1.15; }
+
+/* Footer: small mark */
+footer .foot-mark { display: flex; justify-content: center; margin-bottom: 12px; color: var(--ink); }
+footer .foot-mark svg.mk { width: 40px; height: 40px; }
+.client-list li { color: var(--ink); opacity: .78; }
+
+/* Hero is the logo only */
+.hero-band { padding: 48px 20px 44px; }
+/* Bookings intro: what Nick plays, and where */
+.book-intro { text-align: center; margin: 0 0 22px; }
+.book-intro .services { margin: 0; font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(17px, 4.6vw, 22px); line-height: 1.2; text-wrap: balance; }
+.book-intro .sub { margin: 8px 0 0; color: var(--muted); }
+.book-intro .based { margin: 10px 0 0; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-wrap: balance; }
+.book-intro .based svg { display: inline-block; vertical-align: -2px; margin-right: 7px; }
+.book-intro .services span { white-space: nowrap; }
+.bio h3 { margin: 0 0 12px; } .bio h3 + h2 { margin-bottom: 22px; }
+.bio h3 { margin: 0 0 48px; line-height: 1.15; }
+.bio h3 { text-wrap: balance; }
+/* "29 years behind the decks." in the logo face: Archivo Expanded ExtraBold */
+.bio h3 { font-family: "Archivo", "Inter", sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(24px, 6.2vw, 34px); line-height: 1.12; letter-spacing: 0; }
+.bio h3 { text-transform: uppercase; font-size: clamp(21px, 5.4vw, 30px); letter-spacing: .02em; }
+
+/* ---- Inner pages (Book, Plan, Tip, Request): same look as Home ---- */
+html { overflow-x: clip; }
+body { background: var(--paper); color: var(--ink); font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+/* Page title: a black band like the Home hero, edge to edge */
+header.h, header.tiphead { background: var(--band); color: var(--band-ink); margin: 0 calc(50% - 50vw) 28px; padding: 42px 20px 38px; text-align: center; }
+header.h.wrap { max-width: none; margin: 0 0 28px; }
+header.h h1, header.tiphead h1 { font-family: "Archivo", "Inter", sans-serif; font-stretch: 125%; font-weight: 800; color: var(--band-ink); text-transform: uppercase; font-size: clamp(26px, 7.4vw, 40px); line-height: 1.08; letter-spacing: .01em; margin: 0; text-wrap: balance; }
+header.tiphead .feeling, header.tiphead .tipsy { font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 0; margin: 0; display: inline; line-height: inherit; color: inherit; }
+header.h p { color: #A39E94; margin: 12px auto 0; font-size: 15px; max-width: 520px; text-wrap: balance; }
+header.tiphead p { color: #A39E94; margin: 14px 0 0; }
+header.tiphead p strong { color: var(--band-ink); }
+header.h .brand { display: block; color: #A39E94; font-family: "Inter", sans-serif; font-stretch: 100%; font-weight: 600; font-size: 12px; letter-spacing: .28em; margin-bottom: 10px; }
+header.tiphead .event { border-color: #A39E94; color: var(--band-ink); }
+/* Cards, fields and chips sit on the same warm card colour as Home's buttons */
+.card, .dest, .dest .box, .chip, .moment, .moment .skip, .moment .skip .box, .key, .review, .steps button, .tri button, .use, .addmust, .sugs a.ls, .copy,
+input[type=text], input[type=email], input[type=tel], input[type=date], input[type=time], input[type=number], input[type=url], select, textarea, .req input, .req textarea { background-color: var(--card); color: var(--ink); }
+.card:has(input:checked), .chip:has(input:checked), .chip[aria-pressed="true"], .steps button.on, .use.picked, .tri button.on[data-v=love] { background-color: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip[aria-pressed="true"] small, .card:has(input:checked) small { color: color-mix(in srgb, var(--paper) 72%, transparent); }
+.dest:has(input:checked) .box { background-color: var(--ink); }
+.dest:has(input:checked) .box::after { border-color: var(--paper); }
+/* Big action buttons in the logo face */
+.go, .nav .btn.primary { font-family: "Archivo", "Inter", sans-serif; font-stretch: 125%; font-weight: 800; letter-spacing: .02em; background: var(--ink); color: var(--paper); }
+.steps { background: var(--paper); }
+.label { font-family: "Inter", sans-serif; }
+/* Page titles: bigger and heavier */
+header.h h1, header.tiphead h1 { font-weight: 900; font-size: clamp(36px, 11vw, 60px); line-height: 1; letter-spacing: -.005em; }
+header.h, header.tiphead { padding: 48px 20px 44px; }

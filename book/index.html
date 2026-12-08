@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book your event · DJ Nick Stene</title>
+<meta name="description" content="Book DJ Nick Stene for weddings, villa and yacht parties, private and corporate events, at home or as a destination.">
+<meta property="og:title" content="Book DJ Nick Stene">
+<meta property="og:url" content="https://nickstene.com/book/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Pinyon+Script&display=swap">
+<style>
+/* VOICE: welcoming, quick; one screen, no fuss.
+   IDEA: the first page of a DJ's booking book: pick the night, sign your name.
+   PICTURE: the grid of event cards is the picture; the chosen card goes ink-black.
+   COLOUR and TYPE: the site's ink on paper with gold accent; Montserrat + Pinyon Script.
+   LAYOUT: 640px column; cards 2-up on phones, details below, one big button. */
+:root{color-scheme:light;--ink:#141414;--muted:#5c5c5c;--paper:#fdfcfa;--soft:#f1eee8;--accent:#b08d57;--r:14px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;max-width:960px;margin:0 auto}
+.brand{font-weight:600;letter-spacing:.28em;text-transform:uppercase;font-size:14px;text-decoration:none}
+.top nav a{font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;margin-left:18px;font-weight:500}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+header.h{text-align:center;padding:20px 0 14px}
+header.h h1{margin:0;font-family:"Pinyon Script","Snell Roundhand",cursive;font-weight:400;font-size:clamp(48px,14vw,68px);line-height:1.05;color:var(--accent)}
+header.h p{margin:8px 0 0;color:var(--muted);font-size:15.5px;text-wrap:balance}
+h2{font-size:15px;font-weight:600;margin:26px 0 10px}
+h2 span{font-weight:400;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{position:relative;display:flex;flex-direction:column;gap:2px;border:1.5px solid #d8d3c9;border-radius:var(--r);background:#fff;padding:14px 14px 12px;min-height:84px;cursor:pointer}
+.card input{position:absolute;opacity:0;pointer-events:none}
+.card b{font-size:16px;line-height:1.25}
+.card small{font-size:13px;color:var(--muted);line-height:1.35}
+.card:hover{border-color:var(--ink)}
+.card:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.card:has(input:checked) small{color:#cfcfcf}
+.card:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.dest{display:flex;gap:12px;align-items:flex-start;border:1.5px solid #d8d3c9;border-radius:var(--r);background:#fff;padding:14px;margin-top:10px;cursor:pointer;position:relative}
+.dest input{position:absolute;opacity:0;pointer-events:none}
+.dest .box{flex:none;width:22px;height:22px;border:1.5px solid #8a8478;border-radius:6px;display:grid;place-items:center;margin-top:2px;background:#fff}
+.dest:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.dest:has(input:checked) .box{background:var(--ink);border-color:var(--ink)}
+.dest:has(input:checked) .box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.dest:has(input:focus-visible){outline:3px solid var(--accent)}
+.dest small{display:block;color:var(--muted);font-size:13.5px}
+.f{margin:0 0 14px}
+.f label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.f label span{font-weight:400;color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;font-size:16px;line-height:1.4;font-family:inherit;color:var(--ink);background:#fff;border:1.5px solid #cfc9bd;border-radius:10px;padding:12px 14px;min-height:50px}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--ink)}
+input.bad{border-color:#a33}
+.err{color:#a33;font-size:13.5px;margin:4px 0 0;min-height:0}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.go{width:100%;margin-top:10px;border:0;background:var(--ink);color:#fff;border-radius:var(--r);min-height:64px;font-family:inherit;font-weight:600;font-size:19px;cursor:pointer}
+.go:disabled{opacity:.6;cursor:default}
+.fine{font-size:13.5px;color:var(--muted);text-align:center;margin:12px 0 0;text-wrap:balance}
+.msg{border-radius:var(--r);padding:14px 16px;margin:14px 0 0;font-size:15px}
+.msg.err2{background:#f6e4e4}.msg.warn{background:#f7efdf}.msg.ok{background:#e9f2e6}
+.msg a{font-weight:600}
+footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px}
+@media(max-width:400px){.two{grid-template-columns:minmax(0,1fr)}.top nav a{margin-left:12px}}
+</style>
+<link rel="stylesheet" href="../theme.css?v=5">
+<script src="../theme.js?v=5"></script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../brand.css?v=7">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html" aria-label="Nick Stene, home"><svg class="mk" viewBox="-6 0 112 112" role="img" aria-label="DJ Nick Stene"><defs><clipPath id="nclip-h"><rect x="0" y="0.5" width="100" height="41"></rect></clipPath></defs><g clip-path="url(#nclip-h)"><path d="M31,41.5 L31,6 L69,36 L69,0.5" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="3"></path><path d="M31,38.5 L31,6 L69,36 L69,3.5" fill="none" class="mk-g" stroke-width="2.4" stroke-linejoin="miter" stroke-miterlimit="3"></path></g><path d="M69,81 V72 H31 V81 L69,93 V102 H31 V93" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="3"></path><path d="M69,78 V72 H31 V81 L69,93 V102 H31 V96" fill="none" class="mk-g" stroke-width="2.4" stroke-linejoin="miter" stroke-miterlimit="3"></path><rect x="18" y="52.2" width="64" height="3.6" rx="1.8" fill="currentColor"></rect><polygon points="7,54 13,50.3 13,57.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter"></polygon><polygon points="93,54 87,50.3 87,57.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter"></polygon><rect x="44.5" y="44.5" width="11" height="19" rx="1.8" fill="currentColor"></rect><line x1="50" y1="46.5" x2="50" y2="61.5" class="mk-g" stroke-width="2"></line></svg><svg class="wm" viewBox="-2 -1 405 34" role="img" aria-label="Nick Stene"><g transform="translate(-19.90,-0.39) scale(0.7805)"><g clip-path="url(#nclip-h)"><path d="M31,41.5 L31,6 L69,36 L69,0.5" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="3"></path><path d="M31,38.5 L31,6 L69,36 L69,3.5" fill="none" class="mk-g" stroke-width="2.4" stroke-linejoin="miter" stroke-miterlimit="3"></path></g></g><text x="47.2" y="32" font-family="Archivo" font-stretch="125%" font-weight="800" font-size="45.5" textLength="112" lengthAdjust="spacing" fill="currentColor">ICK</text><g transform="translate(164.34,-51.90) scale(0.7805)"><path d="M69,81 V72 H31 V81 L69,93 V102 H31 V93" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="3"></path><path d="M69,78 V72 H31 V81 L69,93 V102 H31 V96" fill="none" class="mk-g" stroke-width="2.4" stroke-linejoin="miter" stroke-miterlimit="3"></path></g><text x="231.5" y="32" font-family="Archivo" font-stretch="125%" font-weight="800" font-size="45.5" textLength="170" lengthAdjust="spacing" fill="currentColor">TENE</text></svg></a>
+  <nav><a href="../#listen"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Listen</span></a><a href="../book/index.html" aria-current="page"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Book</span></a><a href="../tip/index.html"><svg class="nav-ic" viewBox="1 1 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6.6v10.8M14.6 8.9h-3.5a1.75 1.75 0 0 0 0 3.5h1.8a1.75 1.75 0 0 1 0 3.5H9.2"/></svg><span>Tip</span></a></nav>
+</header>
+<main class="wrap">
+  <header class="h">
+    <h1>Book your event</h1>
+    <p>Tell me what you're planning. You'll go straight to your planning form, and I'll be in touch.</p>
+  </header>
+
+  <form id="f" novalidate>
+    <p id="demo" class="msg warn" hidden>Demo mode: nothing is sent. Fill in anything (or tap "Fill sample") and tap Start planning.</p>
+    <button type="button" id="sample" class="go" style="background:#fff;color:var(--ink);border:1.5px solid var(--ink);margin:0 0 10px" hidden>Fill sample details</button>
+    <h2>What are we celebrating?</h2>
+    <div class="cards" role="radiogroup" aria-label="Event type">
+      <label class="card"><input type="radio" name="type" value="wedding"><b>Wedding</b><small>Ceremony, reception or both</small></label>
+      <label class="card"><input type="radio" name="type" value="private"><b>Private party</b><small>Birthday, anniversary, house party</small></label>
+      <label class="card"><input type="radio" name="type" value="villa"><b>Villa party</b><small>Private villa or rental house</small></label>
+      <label class="card"><input type="radio" name="type" value="yacht"><b>Yacht or boat</b><small>Charter, sunset cruise, day sail</small></label>
+      <label class="card"><input type="radio" name="type" value="corporate"><b>Corporate event</b><small>Company party, launch, conference</small></label>
+      <label class="card"><input type="radio" name="type" value="club"><b>Club, bar or restaurant</b><small>Residency, guest set, special night</small></label>
+      <label class="card" style="grid-column:1/-1"><input type="radio" name="type" value="other"><b>Something else</b><small>Tell me about it in the form</small></label>
+    </div>
+    <p class="err" id="e-type"></p>
+    <label class="dest"><input type="checkbox" name="dest" value="yes"><span class="box"></span><span><b>Destination event</b><small>I'd travel or fly in (island, another city or country)</small></span></label>
+
+    <h2>Your details <span>(all required)</span></h2>
+    <div class="f"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required><p class="err" id="e-name"></p></div>
+    <div class="two">
+      <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required><p class="err" id="e-email"></p></div>
+      <div class="f"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Include country code" required><p class="err" id="e-phone"></p></div>
+    </div>
+    <div class="two">
+      <div class="f"><label for="date">Event date</label><input id="date" name="date" type="date" required><p class="err" id="e-date"></p></div>
+      <div class="f"><label for="where">Where <span>(optional)</span></label><input id="where" name="where" type="text" placeholder="e.g. Virgin Gorda, BVI"></div>
+    </div>
+    <div class="trap" aria-hidden="true"><label for="company">Company website</label><input id="company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+
+    <button class="go" id="go" type="submit">Start planning</button>
+    <div id="msg" aria-live="polite"></div>
+    <p class="fine">Your details go only to Nick. Next you'll see your planning form: about 10 minutes, and it saves as you go.</p>
+  </form>
+</main>
+<footer><div class="foot-mark"><svg class="mk" viewBox="-6 0 112 112" role="img" aria-label="DJ Nick Stene"><g clip-path="url(#nclip-h)"><path d="M31,41.5 L31,6 L69,36 L69,0.5" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="3"></path><path d="M31,38.5 L31,6 L69,36 L69,3.5" fill="none" class="mk-g" stroke-width="2.4" stroke-linejoin="miter" stroke-miterlimit="3"></path></g><path d="M69,81 V72 H31 V81 L69,93 V102 H31 V93" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="3"></path><path d="M69,78 V72 H31 V81 L69,93 V102 H31 V96" fill="none" class="mk-g" stroke-width="2.4" stroke-linejoin="miter" stroke-miterlimit="3"></path><rect x="18" y="52.2" width="64" height="3.6" rx="1.8" fill="currentColor"></rect><polygon points="7,54 13,50.3 13,57.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter"></polygon><polygon points="93,54 87,50.3 87,57.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter"></polygon><rect x="44.5" y="44.5" width="11" height="19" rx="1.8" fill="currentColor"></rect><line x1="50" y1="46.5" x2="50" y2="61.5" class="mk-g" stroke-width="2"></line></svg></div>Prefer email? <a href="mailto:bookings@djnickstene.com">bookings@djnickstene.com</a> · <a href="../index.html">nickstene.com</a></footer>
+
+<script>
+{
+const KEY = "b874cb1e-8072-4084-a658-06982c3da762"; // Web3Forms public key (bookings@djnickstene.com)
+const LIVE = /(^|\.)(dj)?nickstene\.com$/.test(location.hostname);
+const DEMO = new URLSearchParams(location.search).has("demo");
+const loaded = Date.now();
+const TYPES = {wedding:"Wedding",private:"Private party",villa:"Villa party",yacht:"Yacht or boat party",corporate:"Corporate event",club:"Club, bar or restaurant",other:"Something else"};
+const f = document.getElementById("f"), go = document.getElementById("go"), msg = document.getElementById("msg");
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today = new Date(); $("date").min = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+if (DEMO) { $("demo").hidden = false; $("sample").hidden = false; $("sample").onclick = () => { f.querySelector('input[name=type][value=wedding]').checked = true; $("name").value = "Sample Client"; $("email").value = "sample@example.com"; $("phone").value = "+1 555 555 0100"; $("date").value = "2027-05-14"; $("where").value = "Virgin Gorda, BVI"; }; }
+try { const p = new URLSearchParams(location.search).get("type"); if (p && TYPES[p]) f.querySelector(`input[name=type][value=${p}]`).checked = true; } catch(e) {}
+
+function check(){
+  const d = Object.fromEntries(new FormData(f)); let ok = true;
+  const set = (id, bad, text) => { $("e-"+id).textContent = bad ? text : ""; const el = $(id); if (el) el.classList.toggle("bad", bad); if (bad && ok) { (el||f.querySelector("input[name=type]")).focus(); ok = false; } };
+  set("type", !d.type, "Pick the type of event.");
+  set("name", !/\S+\s+\S+/.test(d.name||""), "Please enter your first and last name.");
+  set("email", !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email||""), "Please enter a valid email.");
+  set("phone", (d.phone||"").replace(/\D/g,"").length < 7, "Please enter a phone number.");
+  set("date", !d.date, "Pick the event date (a best guess is fine).");
+  return ok ? d : null;
+}
+f.addEventListener("submit", async e => {
+  e.preventDefault(); msg.innerHTML = "";
+  const d = check(); if (!d) return;
+  const q = new URLSearchParams({name:d.name.trim(), email:d.email.trim(), phone:d.phone.trim(), date:d.date, type:d.type});
+  if (d.dest) q.set("dest","yes");
+  if (d.where) q.set("where", d.where.trim());
+  const planUrl = "/plan/?" + q.toString();
+  if (!DEMO && (d.company || Date.now() - loaded < 3000)) { msg.innerHTML = `<div class="msg err2">Something went wrong. Please wait a moment and try again.</div>`; return; }
+  if (DEMO) { location.href = planUrl + "&demo=1"; return; }
+  if (!LIVE) { msg.innerHTML = `<div class="msg warn">Preview only: nothing was sent. On the live site this emails Nick the inquiry, then opens the planning form at <a href="https://nickstene.com${esc(planUrl)}">${esc(planUrl.slice(0,48))}…</a></div>`; return; }
+  go.disabled = true; go.textContent = "One moment…";
+  try {
+    const r = await fetch("https://api.web3forms.com/submit", {method:"POST", headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body: JSON.stringify({access_key:KEY, subject:`New inquiry: ${d.name.trim()} · ${TYPES[d.type]} · ${d.date}`, from_name:"DJ Nick Stene booking page", replyto:d.email.trim(),
+        name:d.name.trim(), email:d.email.trim(), phone:d.phone.trim(), event_type:TYPES[d.type], destination:d.dest?"Yes":"No", event_date:d.date, where:d.where||"", planning_link:location.origin+planUrl, botcheck:""})});
+    const j = await r.json(); if (!j.success) throw new Error(j.message||"failed");
+    location.href = planUrl;
+  } catch(err) {
+    go.disabled = false; go.textContent = "Start planning";
+    msg.innerHTML = `<div class="msg err2">That didn't go through. Check your connection and try again, or email <a href="mailto:bookings@djnickstene.com">bookings@djnickstene.com</a>.</div>`;
+  }
+});
+}
+</script>
+</body>
+</html>
