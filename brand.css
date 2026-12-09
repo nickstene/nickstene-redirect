@@ -35,7 +35,7 @@ header.top { background: var(--paper); }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); }
 .brand svg.mk { width: 34px; height: 34px; }
 .brand svg.wm { height: 15px; width: auto; }
-@media (max-width: 420px) { .brand svg.wm { display: none; } }
+@media (max-width: 720px) { .brand svg.wm { display: none; } }
 
 /* Hero band: always ink, whichever theme */
 .hero-band { background: var(--band); color: var(--band-ink); text-align: center; padding: 52px 20px 46px; }
