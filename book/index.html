@@ -188,7 +188,7 @@ const resNote = () => { const L = RES.map(i=>DAYN[i]); return L.length>1 ? L.sli
 const checkBusy = () => { const v = $("date").value, b = BOOKED.has(v), r = !b && v && RES.includes(new Date(v+"T12:00").getDay());
   $("busy").hidden = !(b||r);
   if (b) $("busy").textContent = `Nick's already booked on ${fmtDay(v)}. Pick another date, or send it anyway and he'll suggest options.`;
-  else if (r) $("busy").textContent = `${fmtDay(v)} is a Coco Maya night for Nick. He can take the night off for your event; a small fee applies on top of his regular rate.`;
+  else if (r) $("busy").textContent = `${fmtDay(v)} is a Coco Maya night for Nick, but he may be available for your event with enough notice. Send your details and he'll let you know.`;
   drawCal(); };
 $("cal-prev").onclick = () => { calM = new Date(calM.getFullYear(), calM.getMonth()-1, 1); drawCal(); };
 $("cal-next").onclick = () => { calM = new Date(calM.getFullYear(), calM.getMonth()+1, 1); drawCal(); };
