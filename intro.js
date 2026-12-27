@@ -11,7 +11,7 @@
   if (!forced && window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (!forced && location.hash) return;               // arriving at a section further down: no intro
   root.classList.add("intro-wait");                   // brand.css hides the logo while this is on
-  var failsafe = setTimeout(show, 4000);
+  var late = false, failsafe = setTimeout(function () { late = true; show(); }, 4000);   // very slow connection: just show the logo
   function show() { root.classList.remove("intro-wait"); }
 
   function clamp(t, a, b) { return Math.min(1, Math.max(0, (t - a) / (b - a))); }
@@ -29,7 +29,7 @@
 
   function start() {
     var svg = document.querySelector(".hero-band svg.lockup");
-    if (!svg || (!forced && window.scrollY > 40)) { clearTimeout(failsafe); show(); return; }
+    if (!svg || late || (!forced && window.scrollY > 40)) { clearTimeout(failsafe); show(); return; }
     var original = svg.innerHTML, NS = "http://www.w3.org/2000/svg";
     var kids = [].slice.call(svg.children);            // defs, N, S body, S groove, slot, arrow, arrow, cap, cap line, name, tag
     var fader = kids.slice(4, 7), cap = [kids[7], kids[8]], name = kids[9], tag = kids[10];
