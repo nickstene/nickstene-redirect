@@ -31,24 +31,25 @@
     var svg = document.querySelector(".hero-band svg.lockup");
     if (!svg || late || (!forced && window.scrollY > 40)) { clearTimeout(failsafe); show(); return; }
     var original = svg.innerHTML, NS = "http://www.w3.org/2000/svg";
-    var kids = [].slice.call(svg.children);            // defs, N, S body, S groove, slot, arrow, arrow, cap, cap line, name, tag
-    var fader = kids.slice(4, 7), cap = [kids[7], kids[8]], name = kids[9], tag = kids[10];
+    var kids = [].slice.call(svg.children);            // defs, N body (clipped), N groove, S body, S groove, slot, arrow, arrow, cap, cap line, name, tag
+    var fader = kids.slice(5, 8), cap = [kids[8], kids[9]], name = kids[10], tag = kids[11];
     function make(tag, attrs, parent, before) {
       var e = document.createElementNS(NS, tag);
       for (var k in attrs) e.setAttribute(k, attrs[k]);
       parent.insertBefore(e, before || null); return e;
     }
 
-    function letter(body, groove) {
-      var d = [body.getAttribute("d"), groove.getAttribute("d")], box = body.parentNode, lines = [];
+    function letter(holder, groove) {                 // only the cream lines are clipped, so no hairline is left at the open ends
+      var body = holder.querySelector("path") || holder, trim = holder.getAttribute("clip-path"),
+          d = [body.getAttribute("d"), groove.getAttribute("d")], lines = [];
       PAIRS.forEach(function (p) {
         [0, 1].forEach(function (i) {
-          var e = make("path", { d: d[i], fill: "none", "stroke-width": p.w[i], "stroke-linejoin": "miter", "stroke-miterlimit": 3 }, box, body);
-          if (i) e.setAttribute("class", "mk-g"); else e.setAttribute("stroke", "currentColor");
+          var e = make("path", { d: d[i], fill: "none", "stroke-width": p.w[i], "stroke-linejoin": "miter", "stroke-miterlimit": 3 }, svg, holder);
+          if (i) e.setAttribute("class", "mk-g"); else { e.setAttribute("stroke", "currentColor"); if (trim) e.setAttribute("clip-path", trim); }
           e.len = e.getTotalLength(); lines.push(e);
         });
       });
-      body.remove(); groove.remove();
+      holder.remove(); groove.remove();
       return function (t, delay, close) {
         PAIRS.forEach(function (p, k) {
           var run = sine(clamp(t, delay + (2 - k) * .16, delay + (2 - k) * .16 + 2.1));   // the center groove leads
@@ -63,7 +64,7 @@
         });
       };
     }
-    var n = kids[1].querySelectorAll("path"), drawN = letter(n[0], n[1]), drawS = letter(kids[2], kids[3]);
+    var drawN = letter(kids[1], kids[2]), drawS = letter(kids[3], kids[4]);
 
     // the whole crossfader fades up as one piece
     var mixer = make("g", {}, svg, name);
