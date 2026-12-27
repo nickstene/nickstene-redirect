@@ -164,3 +164,41 @@ footer a { color: var(--muted); }
 .hero .based svg { display: inline-block; vertical-align: -2px; margin-right: 7px; }
 details.panel summary .brand-icon { flex: none; width: 26px; height: 26px; }
 details.panel summary .brand-icon + span { flex: 1; }
+
+/* Kind words: client testimonials */
+.qwrap { position: relative; }
+.quotes { display: flex; align-items: flex-start; transition: height .35s ease; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; gap: 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; border-radius: var(--radius); }
+.quotes::-webkit-scrollbar { display: none; }
+.quotes:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.quotes .quote { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.qarrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--accent); color: #141414; font-size: 30px; font-weight: 600; line-height: 1; cursor: pointer; padding: 0 0 4px; box-shadow: 0 0 0 4px rgba(176,141,87,.25), 0 6px 16px rgba(0,0,0,.25); transition: opacity .2s, transform .15s, background .15s; }
+.qarrow:hover { background: #c9a45c; transform: translateY(-50%) scale(1.08); }
+.qarrow:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.qarrow.prev { left: -23px; } .qarrow.next { right: -23px; }
+.qarrow:disabled { opacity: 0; pointer-events: none; }
+.qnum { text-align: center; margin: 12px 0 0; font-size: 13px; letter-spacing: .16em; color: var(--muted); }
+/* Phones: arrows sit under the card, either side of the "1 / 3" count, so they never cover the words */
+@media (max-width: 720px) {
+  .qwrap { padding-bottom: 62px; }
+  .qarrow { top: auto; bottom: 0; transform: none; width: 46px; height: 46px; font-size: 30px; }
+  .qarrow:hover { transform: scale(1.08); }
+  .qarrow.prev { left: calc(50% - 96px); } .qarrow.next { right: calc(50% - 96px); }
+  .qnum { margin-top: -46px; line-height: 46px; position: relative; pointer-events: none; }
+}
+html[data-theme="dark"] .qarrow { background: #d6b37a; color: #141414; box-shadow: 0 0 0 4px rgba(214,179,122,.22), 0 6px 16px rgba(0,0,0,.5); }
+html[data-theme="dark"] .qarrow:hover { background: #e7c891; }
+.pager button:disabled { opacity: .3; cursor: default; background: transparent; color: var(--ink); }
+.quote { margin: 0; background: var(--soft); border-radius: var(--radius); padding: 26px 24px 20px; position: relative; }
+.quote::before { content: "\201C"; position: absolute; top: 6px; left: 18px; font-family: "Pinyon Script", Georgia, serif; font-size: 84px; line-height: 1; color: var(--accent); }
+.quote blockquote { margin: 0; padding-top: 30px; font-size: 16.5px; line-height: 1.65; position: relative; }
+.quote blockquote p { margin: 0 0 12px; text-wrap: pretty; }
+.quote blockquote.folded { max-height: 230px; overflow: hidden; }
+.quote blockquote.folded::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: linear-gradient(rgba(241,238,232,0), var(--soft)); }
+.quote .more { display: block; margin: 6px 0 2px; padding: 8px 0; min-height: 44px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.quote figcaption { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.quote figcaption b { font-size: 15px; }
+.quote figcaption span { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+html[data-theme="dark"] .quote { background: #1d1c1a; }
+html[data-theme="dark"] .quote blockquote.folded::after { background: linear-gradient(rgba(29,28,26,0), #1d1c1a); }
+/* Light mode: a deeper gold so "Read more" is easy to read on the pale page */
+html:not([data-theme="dark"]) .quote .more { color: #85652f; }
