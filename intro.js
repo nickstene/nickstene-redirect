@@ -40,10 +40,10 @@
     }
 
     function letter(body, groove) {
-      var d = body.getAttribute("d"), box = body.parentNode, lines = [];
+      var d = [body.getAttribute("d"), groove.getAttribute("d")], box = body.parentNode, lines = [];
       PAIRS.forEach(function (p) {
         [0, 1].forEach(function (i) {
-          var e = make("path", { d: d, fill: "none", "stroke-width": p.w[i], "stroke-linejoin": "miter", "stroke-miterlimit": 3, pathLength: 1 }, box, body);
+          var e = make("path", { d: d[i], fill: "none", "stroke-width": p.w[i], "stroke-linejoin": "miter", "stroke-miterlimit": 3, pathLength: 1 }, box, body);
           if (i) e.setAttribute("class", "mk-g"); else e.setAttribute("stroke", "currentColor");
           lines.push(e);
         });
