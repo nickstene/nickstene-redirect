@@ -43,9 +43,9 @@
       var d = [body.getAttribute("d"), groove.getAttribute("d")], box = body.parentNode, lines = [];
       PAIRS.forEach(function (p) {
         [0, 1].forEach(function (i) {
-          var e = make("path", { d: d[i], fill: "none", "stroke-width": p.w[i], "stroke-linejoin": "miter", "stroke-miterlimit": 3, pathLength: 1 }, box, body);
+          var e = make("path", { d: d[i], fill: "none", "stroke-width": p.w[i], "stroke-linejoin": "miter", "stroke-miterlimit": 3 }, box, body);
           if (i) e.setAttribute("class", "mk-g"); else e.setAttribute("stroke", "currentColor");
-          lines.push(e);
+          e.len = e.getTotalLength(); lines.push(e);
         });
       });
       body.remove(); groove.remove();
@@ -55,7 +55,9 @@
           [0, 1].forEach(function (i) {
             var e = lines[k * 2 + i];
             e.setAttribute("stroke-width", p.w[i] + (p.to[i] - p.w[i]) * close);
-            e.setAttribute("stroke-dasharray", run < 1 ? run + " 2" : "none");
+            // the black line starts 1 before the cream one and stays just ahead of it, so corners never fill in
+            var len = lines[k * 2].len * run + (i ? 1.4 : 0);
+            e.setAttribute("stroke-dasharray", run < 1 ? len + " " + (e.len + 9) : "none");
             e.style.visibility = run > 0 ? "" : "hidden";
           });
         });
