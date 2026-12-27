@@ -113,3 +113,6 @@ html[data-theme="dark"] .quote { background: var(--card); }
 .quote .more, html:not([data-theme="dark"]) .quote .more { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .quote figcaption b { font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 800; letter-spacing: .02em; }
 .qwrap { padding-bottom: 0 !important; } .words .pager { margin-top: 18px; }
+
+/* Intro (intro.js): the logo stays hidden until the animation has set up its first frame */
+html.intro-wait .hero-band svg.lockup { visibility: hidden; }
