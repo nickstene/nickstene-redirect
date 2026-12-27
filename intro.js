@@ -1,11 +1,12 @@
-/* Home page intro, "The Groove": the record groove inside the N and S draws in, the letters
-   swell out around it, the crossfader cap slides to the middle, then the name reads across.
-   About 2 seconds. Plays on every load. A tap, key or scroll skips it.
-   Visitors with reduced motion just see the finished logo. Add ?intro to the address to force it.
+/* Home page intro, "The Groove". Fine record grooves run in through the open ends of the N and S.
+   The crossfader then moves to the middle, and as it does the grooves close up into the solid
+   letters. The name then fades up. About 4.6 seconds, plays on every load.
+   A tap, key or scroll skips it. Visitors with reduced motion just see the finished logo.
+   Add ?intro to the address to force it.
    Loaded in <head> so the finished logo never flashes first. When it ends (or is skipped) the
    original logo markup goes back in, untouched. */
 (function () {
-  var root = document.documentElement, END = 2.1;
+  var root = document.documentElement, END = 4.6;
   var forced = /[?&]intro\b/.test(location.search);
   if (!forced && window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (!forced && location.hash) return;               // arriving at a section further down: no intro
@@ -14,45 +15,65 @@
   function show() { root.classList.remove("intro-wait"); }
 
   function clamp(t, a, b) { return Math.min(1, Math.max(0, (t - a) / (b - a))); }
-  function out(x) { return 1 - Math.pow(1 - x, 4); }
-  function soft(x) { return (1 - Math.cos(Math.PI * x)) / 2; }
+  function ease(x) { return x * x * x * (x * (6 * x - 15) + 10); }   // starts and stops at rest
+  function sine(x) { return (1 - Math.cos(Math.PI * x)) / 2; }
+
+  /* Three grooves on each side of the center one. Each pair is a cream stroke with a black stroke
+     on top, all on the letter's own center line, so corners stay exact. w = open, to = closed
+     (closed strokes overlap a little, so no hairline shows between them). */
+  var PAIRS = [
+    { w: [11, 9.6], to: [11, 8.5] },
+    { w: [7.4, 6.0], to: [8.9, 4.9] },
+    { w: [3.8, 2.4], to: [5.3, 2.4] }
+  ];
 
   function start() {
     var svg = document.querySelector(".hero-band svg.lockup");
     if (!svg || (!forced && window.scrollY > 40)) { clearTimeout(failsafe); show(); return; }
     var original = svg.innerHTML, NS = "http://www.w3.org/2000/svg";
     var kids = [].slice.call(svg.children);            // defs, N, S body, S groove, slot, arrow, arrow, cap, cap line, name, tag
-    var n = kids[1].querySelectorAll("path"), sBody = kids[2], sGroove = kids[3], slot = kids[4],
-        arrows = [kids[5], kids[6]], cap = [kids[7], kids[8]], name = kids[9], tag = kids[10];
-
-    var clip = document.createElementNS(NS, "clipPath"), win = document.createElementNS(NS, "rect"), wrap = document.createElementNS(NS, "g");
-    clip.id = "introName"; clip.appendChild(win); svg.appendChild(clip);
-    win.setAttribute("x", -41); win.setAttribute("y", 124); win.setAttribute("height", 22);
-    svg.insertBefore(wrap, name); wrap.appendChild(name); wrap.setAttribute("clip-path", "url(#introName)");
-
-    // letter outlines with their ends pulled in to where the groove stops (e = 0) or full length (e = 3)
-    function dN(e) { return "M31," + (38.5 + e) + " L31,6 L69,36 L69," + (3.5 - e); }
-    function dS(e) { return "M69," + (78 + e) + " V72 H31 V81 L69,93 V102 H31 V" + (96 - e); }
-
-    function letter(body, groove, d, t) {
-      var drawn = soft(clamp(t, 0, .85)), grow = out(clamp(t, .8, 1.2));
-      body.setAttribute("d", d(3 * grow));
-      body.setAttribute("stroke-width", 2.4 + 8.6 * grow);
-      if (drawn < 1) { body.setAttribute("pathLength", 1); body.setAttribute("stroke-dasharray", drawn + " 2"); }
-      else { body.removeAttribute("pathLength"); body.removeAttribute("stroke-dasharray"); }
-      body.style.visibility = drawn > 0 ? "" : "hidden";
-      groove.setAttribute("stroke-width", 2.4 * grow);
-      groove.style.visibility = grow > 0 ? "" : "hidden";
+    var fader = kids.slice(4, 7), cap = [kids[7], kids[8]], name = kids[9], tag = kids[10];
+    function make(tag, attrs, parent, before) {
+      var e = document.createElementNS(NS, tag);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      parent.insertBefore(e, before || null); return e;
     }
+
+    function letter(body, groove) {
+      var d = body.getAttribute("d"), box = body.parentNode, lines = [];
+      PAIRS.forEach(function (p) {
+        [0, 1].forEach(function (i) {
+          var e = make("path", { d: d, fill: "none", "stroke-width": p.w[i], "stroke-linejoin": "miter", "stroke-miterlimit": 3, pathLength: 1 }, box, body);
+          if (i) e.setAttribute("class", "mk-g"); else e.setAttribute("stroke", "currentColor");
+          lines.push(e);
+        });
+      });
+      body.remove(); groove.remove();
+      return function (t, delay, close) {
+        PAIRS.forEach(function (p, k) {
+          var run = sine(clamp(t, delay + (2 - k) * .16, delay + (2 - k) * .16 + 2.1));   // the center groove leads
+          [0, 1].forEach(function (i) {
+            var e = lines[k * 2 + i];
+            e.setAttribute("stroke-width", p.w[i] + (p.to[i] - p.w[i]) * close);
+            e.setAttribute("stroke-dasharray", run < 1 ? run + " 2" : "none");
+            e.style.visibility = run > 0 ? "" : "hidden";
+          });
+        });
+      };
+    }
+    var n = kids[1].querySelectorAll("path"), drawN = letter(n[0], n[1]), drawS = letter(kids[2], kids[3]);
+
+    // the whole crossfader fades up as one piece
+    var mixer = make("g", {}, svg, name);
+    fader.concat(cap).forEach(function (e) { mixer.appendChild(e); });
+
     function render(t) {
-      letter(n[0], n[1], dN, t); letter(sBody, sGroove, dS, t);
-      var o = Math.max(.0001, out(clamp(t, .3, .8)));
-      slot.setAttribute("transform", "translate(50,0) scale(" + o + ",1) translate(-50,0)");
-      arrows.forEach(function (a) { a.style.opacity = clamp(t, .7, .85); });
-      var x = -26.5 * (1 - out(clamp(t, .85, 1.3)));
-      cap.forEach(function (c) { c.style.opacity = clamp(t, .85, .93); c.setAttribute("transform", "translate(" + x + ",0)"); });
-      win.setAttribute("width", 182 * soft(clamp(t, 1.15, 1.75)));
-      tag.style.opacity = clamp(t, 1.7, 2.05);
+      var close = ease(clamp(t, 2.0, 3.5));             // one move: the crossfader and the letters together
+      drawN(t, .1, close); drawS(t, .3, close);
+      mixer.style.opacity = sine(clamp(t, .9, 1.9));
+      cap.forEach(function (e) { e.setAttribute("transform", "translate(" + (-26.5 * (1 - close)) + ",0)"); });
+      name.style.opacity = sine(clamp(t, 2.9, 4.0));
+      tag.style.opacity = sine(clamp(t, 3.5, 4.6));
     }
 
     var raf = 0, last = 0, t = 0, done = false, skips = ["pointerdown", "keydown", "wheel", "touchmove", "scroll"];
